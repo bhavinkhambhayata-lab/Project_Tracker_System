@@ -1694,22 +1694,25 @@
 
                     };
                     rowsData.push(rowData);
-                    debugger
+                    
                 });
 
-                // Credit Note Prepared No Validation
+                // Credit Note Prepared No & Credit Note Prepared Validation
                 var invalidCreditNote = rowsData.filter(function (item) {
 
-                    var value = item.CreditNotePreparedNo;
+                    var creditNoteNo = item.CreditNotePreparedNo;
+                    var creditNotePrepared = item.Credit_Note_Prepared;
 
-                    return value == null ||
-                        value.toString().trim() === "";
+                    return creditNoteNo == null ||
+                        creditNoteNo.toString().trim() === "" ||
+                        creditNotePrepared == null ||
+                        creditNotePrepared.toString().trim() === "";
 
                 });
 
                 if (invalidCreditNote.length > 0) {
 
-                    var errorMessage = "Please enter valid Credit Note No for below selected records:\n\n";
+                    var errorMessage = "Please enter both Credit Note No and Credit Note Prepared Date for below selected records:\n\n";
 
                     invalidCreditNote.forEach(function (item, index) {
 
@@ -1720,7 +1723,6 @@
                     });
 
                     alert(errorMessage);
-
                     return false;
                 }
 
